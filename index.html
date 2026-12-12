@@ -32,6 +32,8 @@
     /* --bg-image: url("images/background.jpg"); */
   
 
+  }
+
   * { box-sizing: border-box; }
 
   html { scroll-behavior: smooth; }
@@ -568,6 +570,11 @@
       transition-duration: 0.01ms !important;
     }
   }
+  /* ============ KARYA LAGU ============ */
+  .song { margin-top: 16px; padding: 1.1rem 1.3rem; border-radius: 14px; background: var(--glass-strong); border: 1px solid var(--glass-border); }
+  .song h3 { margin: 0 0 10px; font-family: "Playfair Display", Georgia, serif; }
+  .song audio { display: block; width: 100%; }
+  .song small { display: block; margin-top: 8px; color: var(--text-soft); }
 </style>
 </head>
 <body>
@@ -593,6 +600,7 @@
   <button data-target="portofolio">Portofolio</button>
   <button data-target="kolaborasi">Kolaborasi</button>
   <button data-target="playlist">Playlist</button>
+  <button data-target="lagu">Karya Lagu</button>
   <button data-target="pendidikan">Pendidikan</button>
 </nav>
 
@@ -659,6 +667,14 @@ Jangan biarkan momen berharga dalam hidupmu berlalu tanpa cerita visual yang ber
     <h2>Riwayat Pendidikan</h2>
     <p>Sekolah-sekolah tempat saya berkembang, berinovasi, dan belajar. Klik tombol di tiap kartu untuk mengunjungi website atau profil resminya.</p>
     <div class="timeline" id="eduList"></div>
+  </section>
+
+  <!-- ================= KARYA LAGU ================= -->
+  <section id="lagu" class="panel">
+    <h2>Karya Lagu</h2>
+    <p>Lagu buatan saya sendiri. Selamat mendengarkan.</p>
+    <!-- Daftar lagu diatur di bagian <script> paling bawah (SONGS) -->
+    <div id="songList"></div>
   </section>
 </main>
 
@@ -1056,6 +1072,38 @@ Jangan biarkan momen berharga dalam hidupmu berlalu tanpa cerita visual yang ber
       list.appendChild(card);
     });
   })();
+
+  /* ==========================================================
+     7) KARYA LAGU  <-- EDIT JUDUL & NAMA FILE DI SINI
+     Simpan file MP3 di folder "musik" di samping file HTML ini.
+     ========================================================== */
+  const SONGS = [
+    { title: "Lagu 1", src: "musik/lagu1.mp3" },
+    { title: "Lagu 2", src: "musik/lagu2.mp3" }
+  ];
+
+  SONGS.forEach(song => {
+    const card = document.createElement("article");
+    card.className = "song";
+    const title = document.createElement("h3");
+    title.textContent = song.title;
+    const audio = document.createElement("audio");
+    audio.controls = true;
+    audio.preload = "metadata";
+    audio.addEventListener("error", () => {
+      const msg = document.createElement("small");
+      msg.textContent = "Lagu belum tersedia.";
+      card.appendChild(msg);
+    }, { once: true });
+    audio.src = song.src;
+    card.append(title, audio);
+    document.getElementById("songList").appendChild(card);
+  });
+
+  /* Hanya satu lagu yang berputar pada satu waktu */
+  document.addEventListener("play", e => {
+    document.querySelectorAll("audio").forEach(a => { if (a !== e.target) a.pause(); });
+  }, true);
 
   document.getElementById("year").textContent = new Date().getFullYear();
 </script>
